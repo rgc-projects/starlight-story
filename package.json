@@ -5,14 +5,21 @@
   "description": "星辉物语 Starlight Story - 2D 横版像素风 ARPG（纯代码程序化美术与音效）",
   "type": "module",
   "scripts": {
-    "dev": "vite --open",
-    "start": "vite --open",
-    "build": "tsc --noEmit && vite build",
+    "dev": "rgc dev --target web",
+    "start": "rgc dev --target web",
+    "build": "tsc --noEmit && rgc build --target web",
+    "build:taptap": "tsc --noEmit && rgc build --target taptap",
+    "pack:taptap": "tsc --noEmit && rgc pack --target taptap",
+    "pack:android": "tsc --noEmit && rgc pack --target android",
+    "doctor": "rgc doctor",
     "preview": "vite preview --open",
     "typecheck": "tsc --noEmit",
     "cf:dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "deploy:dry": "npm run build && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@rgc/game-kit": "github:rgc-projects/rgc-game-kit#v0.1.1"
   },
   "devDependencies": {
     "typescript": "^5.4.5",

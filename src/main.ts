@@ -1,5 +1,8 @@
+import { sdk } from 'virtual:rgc-sdk';
 import { Game } from './game/game';
 import { VIEW_W, VIEW_H } from './gfx/backgrounds';
+
+void sdk.init().then(() => sdk.platform.signalGameReady());
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 
